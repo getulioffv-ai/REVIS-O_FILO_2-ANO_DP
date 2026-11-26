@@ -1,0 +1,253 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Guia de Estudos de Filosofia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: cabeçalho com abas; conteúdo em coluna central de leitura; cartões de módulo e de questão */
+:root{
+  --bg:#F3F5FA; --surface:#FFFFFF; --ink:#16213D; --muted:#55627F; --line:#D5DAE8;
+  --accent:#1F3864; --accent-ink:#FFFFFF; --gold:#B9801A; --gold-bg:#F6EBD3;
+  --ok:#17744A; --ok-bg:#DCF2E6; --bad:#B3261E; --bad-bg:#FBE2DF; --sel-bg:#E2E8F8; --sel-line:#2E5A9E;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --text:'Inter','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1630; --surface:#162244; --ink:#EDF0FA; --muted:#9DAAC9; --line:#2B3B68;
+  --accent:#8FB0F0; --accent-ink:#0D1630; --gold:#E3B450; --gold-bg:#3A2F14;
+  --ok:#62D69E; --ok-bg:#12392B; --bad:#FF8F87; --bad-bg:#47201F; --sel-bg:#23366B; --sel-line:#7FA6F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1630; --surface:#162244; --ink:#EDF0FA; --muted:#9DAAC9; --line:#2B3B68;
+  --accent:#8FB0F0; --accent-ink:#0D1630; --gold:#E3B450; --gold-bg:#3A2F14;
+  --ok:#62D69E; --ok-bg:#12392B; --bad:#FF8F87; --bad-bg:#47201F; --sel-bg:#23366B; --sel-line:#7FA6F0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.12}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sel-line);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.top{padding-top:1rem;display:flex;flex-direction:column;gap:.9rem}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.brand b{font-family:var(--display);font-size:1.15rem;font-weight:800;color:var(--accent)}
+nav.tabs{display:flex;gap:.35rem;overflow-x:auto;padding-bottom:.4rem;border-bottom:2px solid var(--line);scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;padding:.5rem .9rem;border-radius:.6rem .6rem 0 0;border-bottom:3px solid transparent;margin-bottom:-.45rem;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--gold)}
+nav.tabs a:hover{color:var(--ink)}
+main{padding-top:1.6rem;display:flex;flex-direction:column;gap:1.4rem}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.03em;color:var(--accent)}
+.hero p{max-width:60ch;color:var(--muted);margin:.7rem 0 0;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:1rem;padding:1.1rem 1.2rem;min-width:0}
+.card h3{font-size:1.15rem;margin-bottom:.4rem}
+.card p{margin:.3rem 0 0;color:var(--muted);font-size:.95rem}
+a.card{text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--sel-line)}
+.num{font-family:var(--display);font-weight:800;font-size:2.1rem;color:var(--gold);line-height:1}
+.bar{height:.7rem;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.9rem}
+.stat b{font-family:var(--display);font-size:1.9rem;display:block;color:var(--accent)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.9rem;counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--gold)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:.7rem;padding:.65rem 1.1rem;font-weight:600}
+.btn:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:.7rem;padding:.5rem .95rem;font-weight:600}
+.ghost:hover{border-color:var(--ink)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{padding:.4rem .85rem;border-radius:99px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* resumos */
+.mod{background:var(--surface);border:2px solid var(--line);border-radius:1rem;overflow:hidden}
+.mod>summary{list-style:none;cursor:pointer;padding:1.1rem 1.3rem;display:flex;gap:1rem;align-items:center}
+.mod>summary::-webkit-details-marker{display:none}
+.mod>summary h2{font-size:1.35rem;flex:1}
+.mod>summary::after{content:"+";font-family:var(--display);font-size:1.8rem;color:var(--gold)}
+.mod[open]>summary::after{content:"–"}
+.mod .in{padding:0 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.7rem}
+.con div{background:var(--bg);border-radius:.8rem;padding:.8rem 1rem}
+.con b{display:block;font-family:var(--display);font-size:1.02rem;margin-bottom:.2rem;color:var(--accent)}
+.con p{margin:0;font-size:.93rem}
+.now{border-left:5px solid var(--gold);background:var(--gold-bg);padding:.8rem 1rem;border-radius:0 .8rem .8rem 0;font-size:.95rem}
+.now b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.2rem}
+.ask{margin:0;padding-left:1.2rem;font-size:.95rem}
+/* questões */
+.q{background:var(--surface);border:2px solid var(--line);border-radius:1rem;padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.9rem}
+.q.done-ok{border-color:var(--ok)}.q.done-no{border-color:var(--bad)}
+.qh{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;align-items:center}
+.tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--sel-bg);border-radius:99px;padding:.2rem .7rem}
+.base{margin:0;font-size:1.02rem}
+.cmd{margin:0;font-weight:700;font-family:var(--display);font-size:1.12rem;line-height:1.3}
+.alts{display:flex;flex-direction:column;gap:.5rem}
+.alt{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.8rem;align-items:start;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:.8rem;padding:.65rem .85rem}
+.alt .L{font-family:var(--display);font-weight:800;width:2rem;height:2rem;border-radius:.5rem;background:var(--bg);display:grid;place-items:center}
+.alt:hover:not(:disabled){border-color:var(--sel-line)}
+.alt.right{background:var(--ok-bg);border-color:var(--ok)}.alt.right .L{background:var(--ok);color:var(--bg)}
+.alt.wrong{background:var(--bad-bg);border-color:var(--bad)}.alt.wrong .L{background:var(--bad);color:var(--bg)}
+.alt:disabled{cursor:default}
+.fb{border-radius:.8rem;padding:.8rem 1rem;font-size:.95rem}
+.fb.ok{background:var(--ok-bg);border:2px solid var(--ok)}.fb.no{background:var(--bad-bg);border:2px solid var(--bad)}
+.fb b{display:block;margin-bottom:.2rem;font-family:var(--display);font-size:1.05rem}
+.fb p{margin:0}
+.fb .go{margin-top:.6rem}
+textarea{width:100%;min-height:7.5rem;border:2px solid var(--line);border-radius:.8rem;background:var(--bg);padding:.7rem .9rem;resize:vertical;line-height:1.5}
+.cnt{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.model{background:var(--sel-bg);border-radius:.8rem;padding:.9rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
+.model p{margin:0}
+.chk{display:flex;flex-direction:column;gap:.4rem}
+.chk label{display:flex;gap:.6rem;align-items:flex-start}
+.chk input{margin-top:.3rem;width:1.1rem;height:1.1rem;accent-color:var(--ok)}
+table{border-collapse:collapse;width:100%}
+.tw{overflow-x:auto;background:var(--surface);border:2px solid var(--line);border-radius:1rem}
+th,td{padding:.7rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td.k{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--ok)}
+.lock{text-align:center;padding:2rem 1rem;display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.foot{color:var(--muted);font-size:.8rem;margin-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div><div class="eyebrow">Filosofia · 2º ano · 4º bimestre</div><b>Guia de Estudos</b></div><span class="eyebrow" id="topscore"></span></div>
+    <nav class="tabs" id="tabs" aria-label="Seções"></nav>
+  </header>
+  <main id="main"></main>
+  <p class="foot">Material de estudo preparado pelo professor Getulio Fidelis. As questões deste guia são de treino: servem para revisar o conteúdo, e não reproduzem as da prova.</p>
+</div>
+<script>
+const DATA = {"obj": [{"m": 1, "tema": "Escola de Frankfurt", "b": "Duas pesquisas sobre o transporte coletivo de uma cidade. A primeira calcula, com grande precisão, o tempo médio de viagem em cada linha e propõe ajustes de horário. A segunda pergunta por que as linhas das periferias são as mais lentas e lotadas e que interesses mantêm essa situação.", "c": "Na distinção feita por Horkheimer, a segunda pesquisa se aproxima da teoria crítica porque:", "a": ["mede os fatos com mais exatidão, dispensando valores e interpretações.", "aceita a organização social existente como ponto de partida natural.", "relaciona o conhecimento às condições sociais e busca transformá-las.", "separa rigorosamente o pesquisador do objeto estudado, sem envolvê-lo.", "limita-se a propor soluções técnicas para o funcionamento do sistema."], "k": 2, "e": "A teoria crítica não se contenta em descrever e medir: pergunta pelas condições sociais em que o conhecimento é produzido e a quem ele serve, com vistas à emancipação. A primeira pesquisa é um exemplo de teoria tradicional (A, B, D e E descrevem essa postura)."}, {"m": 1, "tema": "Escola de Frankfurt", "b": "Uma marca lança camisetas “exclusivas”, em “edição limitada”, com 12 estampas diferentes. Todas saem da mesma linha de produção, no mesmo molde, e são vendidas a milhares de pessoas que se sentem únicas ao usá-las.", "c": "Para Adorno e Horkheimer, a situação ilustra a pseudoindividuação, pois:", "a": ["diferenças superficiais escondem a padronização e criam a ilusão de singularidade.", "a produção artesanal valoriza a criatividade e a singularidade de cada peça vendida.", "o consumidor percebe a padronização e passa a recusar os produtos da marca.", "a raridade das peças reforça a aura própria de cada obra de arte exposta.", "a variedade de estampas amplia a autonomia e o senso crítico de quem compra."], "k": 0, "e": "Na indústria cultural, produtos em série ganham pequenas diferenças aparentes para que o público se sinta singular. É a pseudoindividuação: a padronização continua, só muda a embalagem. As demais alternativas atribuem autonomia ou aura ao consumo em massa."}, {"m": 1, "tema": "Escola de Frankfurt", "b": "Em uma cidade, os horários de aulas, de trabalho, de transporte e até de lazer seguem cronogramas e metas padronizados, definidos por especialistas e por sistemas de gestão. As pessoas cumprem o que está previsto e raramente discutem por que a vida está organizada assim.", "c": "Essa descrição se aproxima do conceito de sociedade administrada, da Escola de Frankfurt, porque nela:", "a": ["a vida social é regulada por indivíduos que decidem livremente em assembleias.", "a técnica é abandonada em favor de formas tradicionais de organização.", "o Estado desaparece, e o mercado deixa de influenciar os costumes.", "o conflito social deixa de existir porque todos têm os mesmos interesses.", "a técnica organiza e controla a existência, reduzindo a autonomia."], "k": 4, "e": "Sociedade administrada é aquela em que a razão técnica e burocrática organiza e planeja todas as esferas da vida, diminuindo a autonomia dos indivíduos e a discussão sobre os fins. A, B, C e D descrevem situações opostas ou irrelevantes para o conceito."}, {"m": 2, "tema": "Benjamin e Marcuse", "b": "Em uma sala de cinema lotada, centenas de pessoas riem, comentam e reagem juntas ao mesmo filme. Diante de um quadro em um museu, em contrapartida, a pessoa costuma observar sozinha, em silêncio e concentrada.", "c": "Segundo Walter Benjamin, o cinema difere da pintura tradicional porque:", "a": ["exige a contemplação individual e recolhida, própria do valor de culto.", "favorece uma recepção coletiva e distraída, com potencial político.", "preserva a aura da obra, já que cada exibição é única e irrepetível.", "afasta o público da política, ao transformar a arte em simples entretenimento.", "depende de um original insubstituível, guardado em um único lugar."], "k": 1, "e": "Para Benjamin, o cinema nasce da reprodutibilidade técnica: não tem original único, destrói a aura e produz recepção coletiva e distraída, o que abre possibilidades políticas (a politização da arte). A contemplação individual (A) é a recepção da pintura tradicional."}, {"m": 2, "tema": "Benjamin e Marcuse", "b": "Em uma sociedade em que a maioria dos trabalhadores tem emprego, crédito e acesso aos bens de consumo, o descontentamento político se enfraquece. Já os que vivem fora desse arranjo (desempregados, moradores de ocupações, minorias perseguidas) continuam sem ser atendidos pelo sistema.", "c": "Marcuse enxerga nesses grupos “marginais” um possível agente de transformação porque eles:", "a": ["dominam os meios de produção e podem planejar toda a economia do país.", "aceitam as necessidades criadas pelo mercado e as reproduzem sem críticas.", "controlam a indústria cultural e definem o gosto de todo o público.", "estão à margem do sistema de consumo e sentem a necessidade de mudá-lo.", "representam a classe operária organizada em sindicatos fortes e influentes."], "k": 3, "e": "Em O homem unidimensional, Marcuse conclui que a classe trabalhadora integrada ao consumo perdeu a força de negação. Os “marginais”, excluídos desse arranjo, ainda sentem a necessidade de transformação. As demais alternativas atribuem poder ou integração a quem Marcuse vê como excluído."}, {"m": 2, "tema": "Benjamin e Marcuse", "b": "Um jovem recebe uma proposta de emprego muito bem remunerado em uma agência de publicidade. Ele recusa, afirmando que não quer “trabalhar para convencer as pessoas a desejar o que não precisam”, e passa a organizar coletivos de consumo consciente com os vizinhos.", "c": "A atitude do jovem pode ser relacionada à “Grande Recusa”, de Marcuse, que consiste em:", "a": ["negar conscientemente a ordem vigente e as necessidades impostas por ela.", "adaptar-se ao sistema para reformá-lo aos poucos, por dentro das instituições.", "abandonar toda a vida em sociedade e isolar-se do mundo moderno e urbano.", "rejeitar a técnica e a ciência para retornar a uma vida primitiva e rural.", "aceitar a razão instrumental como único critério das escolhas cotidianas."], "k": 0, "e": "A Grande Recusa é o protesto consciente contra a sociedade unidimensional, que se nega a adotar as necessidades e os valores impostos por ela. Não é isolamento, nem rejeição da técnica, nem adaptação ao sistema."}, {"m": 3, "tema": "Habermas", "b": "Para resolver um problema difícil, uma equipe de estudantes adota duas estratégias. Na primeira, cada um estuda sozinho e anuncia sua solução como “a verdade”. Na segunda, eles expõem hipóteses, ouvem objeções, revisam argumentos e só então fecham uma resposta comum.", "c": "A segunda estratégia ilustra a crítica de Habermas à filosofia do sujeito porque:", "a": ["afirma que a verdade nasce da consciência individual isolada de cada pessoa.", "desloca o foco do sujeito solitário para a comunicação entre sujeitos.", "reduz o conhecimento ao cálculo dos meios mais eficientes para cada fim.", "substitui o debate pela autoridade de quem sabe mais sobre o assunto.", "defende que o conhecimento independe da linguagem e do diálogo entre as pessoas."], "k": 1, "e": "Habermas critica a filosofia do sujeito, que parte da consciência individual, e propõe o paradigma da comunicação: o conhecimento e a validade se constroem na interação linguística entre sujeitos, por meio de argumentos. A primeira estratégia é a que ele critica."}, {"m": 3, "tema": "Habermas", "b": "Duas cidades discutem o uso da verba para a saúde. Na primeira, os vereadores votam o orçamento depois de ouvirem apenas os próprios assessores. Na segunda, o poder público promove audiências e conselhos abertos, nos quais moradores e profissionais debatem as prioridades antes de qualquer votação.", "c": "Segundo Habermas, a segunda cidade se aproxima da democracia deliberativa porque a legitimidade da decisão vem:", "a": ["do número de votos obtidos pelos vereadores nas últimas eleições municipais.", "da autoridade técnica dos assessores que preparam o orçamento da cidade.", "da rapidez com que o governo toma e aplica a decisão final do orçamento.", "da vontade pessoal do governante escolhido pela maioria dos eleitores.", "do debate público em que os afetados avaliam argumentos antes de decidir."], "k": 4, "e": "Na democracia deliberativa, a legitimidade não vem só do voto nem da competência técnica: vem do processo de discussão pública, em que os afetados apresentam e avaliam argumentos antes da decisão. É o procedimento da segunda cidade."}, {"m": 4, "tema": "Filosofia hoje", "b": "Com a expansão do neoliberalismo, trabalhadores de países e origens muito diferentes passam a viver sem direitos estáveis, com renda incerta e sem proteção do Estado. O mercado os trata como substituíveis e descartáveis.", "c": "Essa situação pode ser relacionada ao “devir-negro do mundo”, de Achille Mbembe, que descreve:", "a": ["o fim do racismo, com igualdade jurídica plena entre todos os trabalhadores.", "a valorização da cultura negra nas políticas públicas de diversos Estados.", "a extensão da vida precária e descartável, antes imposta aos colonizados.", "o retorno de populações africanas ao continente de origem e às suas culturas.", "a substituição da escravidão histórica por trabalho livre e bem remunerado."], "k": 2, "e": "Para Mbembe, sob o neoliberalismo a condição que o colonialismo impôs aos negros (vida precária, descartável, sem proteção) tende a se generalizar para outros grupos: é o “devir-negro do mundo”. Não se trata de fim do racismo nem de valorização cultural."}, {"m": 4, "tema": "Filosofia hoje", "b": "Em 1991, após o fim da União Soviética, um comentarista afirma: “A disputa de ideias terminou; a democracia liberal com economia de mercado é o único caminho que sobrou ao mundo.”", "c": "A tese de Francis Fukuyama sobre o “fim da História” sustenta que:", "a": ["a humanidade deixaria de ter acontecimentos históricos, como guerras e crises.", "o socialismo seria a etapa final da evolução política das sociedades.", "o debate sobre valores e ideologias seria substituído pela vigilância total.", "a democracia liberal e o mercado seriam o ponto final da evolução ideológica.", "as grandes potências deixariam de disputar territórios e recursos."], "k": 3, "e": "Fukuyama não disse que os acontecimentos acabariam (A), mas que, após a queda do bloco soviético, a democracia liberal capitalista seria o ponto final da evolução ideológica da humanidade, sem alternativa a disputar. Os fatos posteriores (11 de setembro, crise de 2008) puseram a tese em xeque."}], "dis": [{"m": 2, "tema": "Benjamin e Marcuse", "b": "Uma banda faz o mesmo show duas vezes: ao vivo, para 5 mil pessoas, e em transmissão gratuita, para 2 milhões. Muitos fãs dizem: “ao vivo é outra coisa”.", "c": "Usando os conceitos de aura e de reprodutibilidade técnica, de Walter Benjamin, explique o que a transmissão “perde” e o que “ganha” em relação ao show ao vivo.", "modelo": "O show ao vivo tem aura: é uma presença única, no “aqui e agora”, que não se repete. A transmissão, feita por reprodução técnica, enfraquece essa unicidade, porque o mesmo evento chega em cópias a qualquer lugar. Em troca, amplia enormemente o acesso e cria uma recepção coletiva, de milhões de pessoas, o que, para Benjamin, desloca a arte do valor de culto para o valor de exposição.", "chk": ["Define a aura como unicidade, presença, “aqui e agora”.", "Relaciona a perda da aura à reprodução técnica.", "Aponta o ganho: acesso ampliado e recepção coletiva (valor de exposição)."]}, {"m": 2, "tema": "Benjamin e Marcuse", "b": "Moradores de uma ocupação urbana organizam atos por moradia e transporte, enquanto a maioria dos trabalhadores com carteira assinada e crédito no cartão não participa.", "c": "Por que, para Marcuse, grupos “marginais” como esse podem ser agentes de transformação que a maioria integrada ao consumo dificilmente será? Relacione com o homem unidimensional.", "modelo": "Para Marcuse, a maioria integrada ao consumo vive como se fossem suas as necessidades criadas pelo mercado e perde a capacidade de negar a ordem existente: é o homem unidimensional. Os “marginais”, por estarem fora desse arranjo, não foram plenamente absorvidos e sentem de modo concreto a necessidade de mudança, por isso podem formar a recusa.", "chk": ["Explica o homem unidimensional (integração, necessidades falsas, perda da crítica).", "Indica que os marginais estão fora ou mal integrados ao sistema.", "Conclui que, por isso, conservam a capacidade de negação e transformação."]}, {"m": 3, "tema": "Habermas", "b": "Um vereador diz: “Hoje todo mundo opina na internet, então a esfera pública nunca foi tão forte.” Na prática, porém, as discussões acontecem em grupos que só confirmam o que já pensam, e muitos comentários buscam apenas viralizar.", "c": "De acordo com Habermas, a multiplicação de opiniões nas redes basta para formar uma esfera pública? Justifique com o conceito de ação comunicativa.", "modelo": "Não basta. Para Habermas, a esfera pública é um espaço de debate aberto e racional, em que cidadãos trocam argumentos para chegar ao entendimento: é a ação comunicativa. Quando as pessoas só confirmam o que já pensam ou buscam viralizar, agem de modo estratégico, para alcançar efeitos, e não para se entender. Muitas opiniões soltas não formam, portanto, uma esfera pública crítica.", "chk": ["Responde que não basta e explica a esfera pública (debate aberto, argumentos).", "Define a ação comunicativa como busca de entendimento por argumentos.", "Contrasta com a ação estratégica (bolhas, viralização) para justificar."]}, {"m": 4, "tema": "Filosofia hoje", "b": "Uma lei de “segurança temporária” para um grande evento permite revistas e prisões sem mandado. Terminado o evento, a lei continua em vigor “por precaução”.", "c": "Explique, com base em Agamben, como o estado de exceção pode se tornar regra e que risco isso traz para a vida das pessoas.", "modelo": "Para Agamben, o poder soberano é quem decide sobre a exceção, isto é, quem suspende a lei em nome de uma emergência. Quando a suspensão deixa de ser temporária e passa a ser técnica normal de governo, a exceção vira regra. O risco é que as pessoas fiquem reduzidas à “vida nua”, expostas ao poder sem proteção jurídica nem direitos efetivos.", "chk": ["Relaciona o soberano à decisão sobre a exceção (suspensão da lei).", "Explica como o provisório vira permanente (exceção como regra).", "Aponta o risco: vida nua, perda de proteção e de direitos."]}, {"m": 4, "tema": "Filosofia hoje", "b": "Uma startup anuncia: “Aqui você trabalha quando quiser, 24 horas por dia, 7 dias por semana.” Muitos funcionários checam o e-mail de madrugada e dizem sentir-se livres.", "c": "Explique o que Han chama de sociedade do desempenho a partir desse exemplo e por que a “potência de não fazer” pode ser uma forma de resistência.", "modelo": "Na sociedade do desempenho, a obrigação externa dá lugar à autoexploração: o sujeito se vê como “empresário de si”, acredita-se livre e se cobra sem parar, no regime 24/7, o que leva ao cansaço e ao burnout. A “potência de não fazer” interrompe essa atividade sem fim, abre espaço para o descanso e a contemplação e, assim, resiste ao excesso de positividade.", "chk": ["Explica a autoexploração (empresário de si, sensação de liberdade).", "Relaciona ao regime 24/7 e ao esgotamento (burnout).", "Explica a potência de não fazer como pausa/contemplação que resiste."]}]};
+const MODS = [
+ {id:1,t:'Escola de Frankfurt',s:'Adorno e Horkheimer: a crítica da razão e a indústria cultural',
+  c:[['Teoria tradicional × teoria crítica','A tradicional descreve e organiza fatos, supondo neutralidade. A crítica pergunta em que condições sociais o conhecimento é produzido e a quem serve, buscando a emancipação.'],
+     ['Razão instrumental × razão crítica','Instrumental: escolhe os meios mais eficientes para fins dados, sem discutir se os fins são justos. Crítica: reflete sobre os próprios fins.'],
+     ['Dialética do esclarecimento','O esclarecimento prometia libertar do mito, mas, reduzido a cálculo e domínio da natureza, regride a uma nova mitologia: obedece-se à técnica sem questioná-la.'],
+     ['Sociedade administrada','A racionalidade técnica e burocrática organiza e controla todas as esferas da vida, reduzindo a autonomia dos indivíduos.'],
+     ['Indústria cultural','A cultura vira mercadoria produzida em série: padronização, pseudoindividuação (diferenças só aparentes) e conformismo. “Divertir-se significa estar de acordo.”']],
+  n:'Algoritmos de recomendação, séries e músicas feitas por fórmula, produtos “exclusivos” em série.',
+  p:['Qual é a pergunta que a teoria crítica faz e a tradicional não faz?','Por que a indústria cultural reduz o pensamento crítico?']},
+ {id:2,t:'Benjamin e Marcuse',s:'Arte, técnica e política',
+  c:[['Aura (Benjamin)','O “aqui e agora” único da obra original, sua autenticidade e distância. A reprodução técnica (fotografia, cinema) enfraquece a aura.'],
+     ['Valor de culto × valor de exposição','Com a reprodução, a arte deixa de ser ligada ao ritual e passa a ser feita para ser exibida a muitos.'],
+     ['Recepção coletiva e distraída','O cinema é visto por multidões, de forma coletiva. Isso abre possibilidades políticas, mas Benjamin não diz que a mudança é boa ou má em si.'],
+     ['Politização da arte × estetização da política','O fascismo dá às massas expressão (espetáculo) sem mudar as relações de propriedade: é a estetização da política.'],
+     ['Homem unidimensional (Marcuse)','Sociedade que integra os indivíduos ao consumo, cria necessidades falsas (impostas de fora) e enfraquece a capacidade de crítica e de negação.'],
+     ['“Marginais” e Grande Recusa','Os excluídos do sistema podem ser agentes de transformação. A Grande Recusa é o protesto consciente contra a ordem estabelecida.'],
+     ['Arte e forma estética','Para Marcuse, o potencial político da arte está na forma estética, que rompe a percepção cotidiana e cria “outra realidade” (Baudelaire, Rimbaud), e não só no conteúdo militante (Brecht).']],
+  n:'Transmissões ao vivo, selfies com obras, campanhas de consumo, movimentos de ocupação e de periferia.',
+  p:['O que se perde e o que se ganha com a reprodução técnica?','Por que Marcuse valoriza a forma, e não só o conteúdo, da obra?']},
+ {id:3,t:'Habermas',s:'A razão comunicativa e a democracia deliberativa',
+  c:[['Paradigma da produção × da comunicação','Habermas desloca o foco do trabalho e do sujeito isolado (filosofia do sujeito) para a interação entre sujeitos pela linguagem.'],
+     ['Ação comunicativa × estratégica','Comunicativa: busca o entendimento por argumentos que todos podem avaliar. Estratégica: usa a linguagem para obter um resultado.'],
+     ['Sistema × mundo da vida','Sistema: economia e poder (dinheiro e burocracia). Mundo da vida: cultura, sociedade e personalidade, onde há comunicação.'],
+     ['Colonização do mundo da vida','Os imperativos do sistema (dinheiro e poder) invadem áreas que deveriam se orientar pelo entendimento.'],
+     ['Esfera pública','Espaço de debate crítico sobre o interesse comum. Com a mídia de massa e o consumo, sua função crítica se enfraquece (mudança estrutural).'],
+     ['Democracia deliberativa','Uma decisão é legítima quando resulta de discussão pública, em que os afetados apresentam e avaliam argumentos. Não basta o voto formal.']],
+  n:'Redes sociais e bolhas, orçamento participativo, conselhos, metas e rankings invadindo a escola.',
+  p:['O que distingue ação comunicativa de ação estratégica?','Por que votar não basta para uma democracia deliberativa?']},
+ {id:4,t:'Filosofia hoje',s:'Fukuyama, Agamben, Mbembe e Han',
+  c:[['Fukuyama e o “fim da História”','Após 1989-91, a democracia liberal com economia de mercado seria o ponto final da evolução ideológica. O 11 de setembro e a crise de 2008 abalaram a tese.'],
+     ['Neoliberalismo','Mercado como regulador, Estado reduzido nos direitos sociais, precarização do trabalho. Em 2008, bancos foram socorridos com dinheiro público.'],
+     ['Agamben','Zoé (vida biológica) × bíos (vida política). O soberano decide sobre a exceção. Vida nua: sem proteção política. O estado de exceção tende a virar regra.'],
+     ['Biopolítica','O poder passa a gerir a vida das populações (corpos, dados, fronteiras), muitas vezes em nome da segurança.'],
+     ['Mbembe','Necropolítica: o poder de decidir quem vive e quem pode morrer. Zonas de morte, matriz colonial e racial, devir-negro do mundo e razão negra.'],
+     ['Han','Sociedade do desempenho: autoexploração (“empresário de si”), burnout, regime 24/7. A “potência de não fazer” é resistência pela pausa e contemplação.']],
+  n:'Vigilância e reconhecimento facial, desigualdade de socorro em desastres, trabalho por aplicativo, culto à produtividade.',
+  p:['Por que o 11 de setembro e 2008 abalam a tese de Fukuyama?','Em que Han difere da sociedade disciplinar?']}
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='guia-filo-2-4bim';
+let st = {ans:{}, txt:{}, chk:{}, rev:{}, gab:false};
+try { const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s) st={...st,...s}; } catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
+const TABS=[['inicio','Início'],['resumos','Resumos'],['questoes','Questões'],['discursivas','Discursivas'],['gabarito','Gabarito']];
+let filt=0;
+function route(){ const h=(location.hash||'#inicio').slice(1); return TABS.some(t=>t[0]===h)?h:'inicio'; }
+function counts(){ const n=Object.keys(st.ans).length; const ok=Object.entries(st.ans).filter(([i,v])=>DATA.obj[i].k===v).length; return {n,ok}; }
+function render(){
+  const r=route();
+  $('#tabs').innerHTML=TABS.map(([id,l])=>`<a href="#${id}" ${id===r?'aria-current="page"':''}>${l}</a>`).join('');
+  const c=counts(); $('#topscore').textContent = c.n? `${c.ok} de ${c.n} acertos`:'';
+  ({inicio,resumos,questoes,discursivas,gabarito})[r]();
+  window.scrollTo(0,0);
+}
+function inicio(){
+  const c=counts(), dn=Object.keys(st.rev).length;
+  $('#main').innerHTML=`
+  <section class="hero"><div class="eyebrow">Prova bimestral</div><h1>Estude Filosofia do seu jeito</h1>
+   <p>Resumos por módulo, 10 questões objetivas no modelo ENEM com correção na hora e 5 discursivas com resposta-modelo. Tudo sobre o conteúdo do 4º bimestre: Escola de Frankfurt e Filosofia hoje.</p></section>
+  <section class="steps"><div class="card"><h3>Leia o resumo</h3><p>Quatro módulos com os conceitos, exemplos atuais e perguntas para se testar.</p></div>
+   <div class="card"><h3>Resolva as questões</h3><p>Escolha a alternativa e veja na hora o comentário. Errou? Releia o conceito e tente de novo.</p></div>
+   <div class="card"><h3>Treine a escrita</h3><p>Responda as discursivas em até 5 linhas e compare com a resposta-modelo.</p></div></section>
+  <section class="stats">
+   <div class="card stat"><b>${c.n}/${DATA.obj.length}</b><span>objetivas respondidas</span><div class="bar" style="margin-top:.6rem"><i style="width:${c.n/DATA.obj.length*100}%"></i></div></div>
+   <div class="card stat"><b>${c.n?Math.round(c.ok/c.n*100)+'%':'–'}</b><span>de acertos até agora</span></div>
+   <div class="card stat"><b>${dn}/${DATA.dis.length}</b><span>discursivas comparadas com o modelo</span></div></section>
+  <section><h2 style="margin-bottom:.8rem">Módulos</h2><div class="grid">${MODS.map(m=>`<a class="card" href="#resumos" data-m="${m.id}"><div class="num">${m.id}</div><h3>${m.t}</h3><p>${m.s}</p></a>`).join('')}</div></section>
+  <div><a class="btn" href="#questoes" style="text-decoration:none;display:inline-block">Começar pelas questões</a></div>`;
+  document.querySelectorAll('[data-m]').forEach(a=>a.onclick=()=>{ window._open=+a.dataset.m; });
+}
+function resumos(){
+  const open=window._open||1; window._open=null;
+  $('#main').innerHTML=`<section class="hero"><h1>Resumos</h1><p>Abra cada módulo. Ao final de cada um há perguntas para você testar o que entendeu.</p></section>`+
+  MODS.map(m=>`<details class="mod" ${m.id===open?'open':''}><summary><span class="num">${m.id}</span><div><h2>${m.t}</h2><div class="eyebrow">${m.s}</div></div></summary>
+   <div class="in"><div class="con">${m.c.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>
+   <div class="now"><b>No mundo de hoje</b>${m.n}</div>
+   <div><div class="eyebrow" style="margin-bottom:.3rem">Pergunte-se</div><ul class="ask">${m.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><a class="ghost" href="#questoes" style="text-decoration:none;display:inline-block" data-f="${m.id}">Treinar este módulo</a></div></div></details>`).join('');
+  document.querySelectorAll('[data-f]').forEach(a=>a.onclick=()=>{ filt=+a.dataset.f; });
+}
+function questoes(){
+  const list=DATA.obj.map((q,i)=>({q,i})).filter(x=>!filt||x.q.m===filt);
+  const c=counts();
+  $('#main').innerHTML=`<section class="hero"><h1>Questões objetivas</h1><p>Clique na alternativa que você considera correta. A correção aparece na hora, com o comentário.</p></section>
+  <div class="chips" id="fl"><button class="chip" data-f="0" aria-pressed="${!filt}">Todas</button>${MODS.map(m=>`<button class="chip" data-f="${m.id}" aria-pressed="${filt===m.id}">${m.t}</button>`).join('')}</div>
+  <div class="cnt"><span>${c.n} de ${DATA.obj.length} respondidas · ${c.ok} acertos</span><button class="ghost" id="reset">Refazer todas</button></div>
+  ${list.map(({q,i})=>qcard(q,i)).join('')}`;
+  $('#fl').onclick=e=>{const b=e.target.closest('[data-f]'); if(!b) return; filt=+b.dataset.f; questoes();};
+  $('#reset').onclick=()=>{ st.ans={}; save(); render(); };
+  $('#main').onclick=e=>{
+    const b=e.target.closest('.alt'); if(b&&!b.disabled){ const i=+b.dataset.q; st.ans[i]=+b.dataset.i; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+    const r=e.target.closest('[data-retry]'); if(r){ delete st.ans[+r.dataset.retry]; save(); const y=window.scrollY; render(); window.scrollTo(0,y); }
+  };
+}
+function qcard(q,i){
+  const a=st.ans[i], done=a!==undefined, ok=done&&a===q.k;
+  return `<article class="q ${done?(ok?'done-ok':'done-no'):''}" id="q${i}"><div class="qh"><span class="tag">Questão ${i+1} · ${q.tema}</span></div>
+   <p class="base">${esc(q.b)}</p><p class="cmd">${esc(q.c)}</p>
+   <div class="alts">${q.a.map((t,j)=>`<button class="alt ${done?(j===q.k?'right':j===a?'wrong':''):''}" data-q="${i}" data-i="${j}" ${done?'disabled':''}><span class="L">${'ABCDE'[j]}</span><span>${esc(t)}</span></button>`).join('')}</div>
+   ${done?`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correto!':'Resposta certa: alternativa '+'ABCDE'[q.k]}</b><p>${esc(q.e)}</p><button class="ghost go" data-retry="${i}">Tentar de novo</button></div>`:''}</article>`;
+}
+function discursivas(){
+  $('#main').innerHTML=`<section class="hero"><h1>Questões discursivas</h1><p>Responda em até 5 linhas, como na prova. Depois compare com a resposta-modelo e marque o que a sua resposta contemplou.</p></section>`+
+  DATA.dis.map((q,i)=>{ const rv=!!st.rev[i], ch=st.chk[i]||[];
+   return `<article class="q"><div class="qh"><span class="tag">Discursiva ${i+1} · ${q.tema}</span></div>
+    <p class="base">${esc(q.b)}</p><p class="cmd">${esc(q.c)}</p>
+    <textarea id="t${i}" placeholder="Escreva sua resposta aqui" aria-label="Resposta da discursiva ${i+1}">${esc(st.txt[i]||'')}</textarea>
+    <div class="cnt"><span id="c${i}"></span><button class="btn" data-rev="${i}">${rv?'Ocultar resposta-modelo':'Ver resposta-modelo'}</button></div>
+    ${rv?`<div class="model"><div class="eyebrow">Resposta-modelo</div><p>${esc(q.modelo)}</p><div class="eyebrow">Minha resposta incluiu:</div>
+     <div class="chk">${q.chk.map((x,j)=>`<label><input type="checkbox" data-c="${i}-${j}" ${ch[j]?'checked':''}> <span>${esc(x)}</span></label>`).join('')}</div>
+     <p id="sc${i}"><b>${ch.filter(Boolean).length} de ${q.chk.length}</b> elementos contemplados.</p></div>`:''}</article>`;}).join('');
+  DATA.dis.forEach((q,i)=>{ const t=$('#t'+i), c=$('#c'+i); const upd=()=>{ c.textContent=t.value.length+' caracteres · cerca de 5 linhas cabem em 450'; }; upd();
+    t.oninput=()=>{ st.txt[i]=t.value; save(); upd(); }; });
+  $('#main').onclick=e=>{ const b=e.target.closest('[data-rev]'); if(!b) return; const i=+b.dataset.rev; if(st.rev[i]) delete st.rev[i]; else st.rev[i]=1; save(); const y=window.scrollY; render(); window.scrollTo(0,y); };
+  $('#main').onchange=e=>{ const c=e.target.closest('[data-c]'); if(!c) return; const [i,j]=c.dataset.c.split('-').map(Number); st.chk[i]=st.chk[i]||[]; st.chk[i][j]=c.checked; save();
+    const q=DATA.dis[i]; $('#sc'+i).innerHTML=`<b>${st.chk[i].filter(Boolean).length} de ${q.chk.length}</b> elementos contemplados.`; };
+}
+function gabarito(){
+  if(!st.gab){
+    $('#main').innerHTML=`<section class="hero"><h1>Gabarito</h1></section><div class="card lock"><h3>Tente antes de conferir</h3><p>Você aprende mais quando responde primeiro e só depois confere. Já tentou as questões?</p><button class="btn" id="show">Ver o gabarito completo</button></div>`;
+    $('#show').onclick=()=>{ st.gab=true; save(); render(); }; return; }
+  $('#main').innerHTML=`<section class="hero"><h1>Gabarito</h1><p>Respostas e comentários das objetivas, e respostas-modelo das discursivas.</p></section>
+  <div class="tw"><table><thead><tr><th>Questão</th><th>Resp.</th><th>Comentário</th></tr></thead><tbody>${DATA.obj.map((q,i)=>`<tr><td><b>${i+1}</b><br><span class="eyebrow">${q.tema}</span></td><td class="k">${'ABCDE'[q.k]}</td><td>${esc(q.e)}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Discursivas</h2>${DATA.dis.map((q,i)=>`<article class="q"><div class="qh"><span class="tag">Discursiva ${i+1} · ${q.tema}</span></div><p class="cmd">${esc(q.c)}</p><div class="model"><p>${esc(q.modelo)}</p><div class="eyebrow">A boa resposta contém</div><ul class="ask">${q.chk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}
+  <div><button class="ghost" id="hide">Ocultar o gabarito</button></div>`;
+  $('#hide').onclick=()=>{ st.gab=false; save(); render(); };
+}
+window.addEventListener('hashchange',render); render();
+</script>
+
+</body></html>
